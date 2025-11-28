@@ -1,4 +1,4 @@
-package com.personal.cleo;
+package com.personal.cleo.service;
 
 import org.springframework.stereotype.Service;
 

@@ -7,7 +7,7 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
 
-@Controller
+@RestController
 @RequestMapping("/")
 public class HomeController {
     @Value("${spring.application.name}")
@@ -16,7 +16,7 @@ public class HomeController {
     private HelloWorldService helloWorldService;
 
     public String index() {
-        return "index.html";
+        return "index";
     }
 
     public String getAppName() {
@@ -31,7 +31,6 @@ public class HomeController {
 
     @GetMapping
     public String helloWorld() {
-        System.out.println(helloWorldService.sayHello());
-        return "hello_world.html";
+        return helloWorldService.sayHello("Bruna");
     }
 }
